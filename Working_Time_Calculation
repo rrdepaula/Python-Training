@@ -15,7 +15,7 @@ def calc_time(start_time, lunch_time):
     lunch = datetime.strptime(lunch_time, time_format_2)
     
     # Time to get out
-    time_2_get_out = start- lunch 
+    time_2_get_out = start + lunch 
     return time_2_get_out
 
 # Get input from the user
@@ -29,6 +29,4 @@ time_2_get_out = calc_time(start_time, lunch_time)
 
 # Display the result
 print(f"The time to get out is: {time_2_get_out}")
-
-
 
