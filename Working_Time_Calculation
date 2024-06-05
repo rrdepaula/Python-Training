@@ -2,6 +2,7 @@
 #___Imports
 
 from datetime import datetime
+from datetime import timedelta
 
 
 #___Functions 
@@ -11,17 +12,26 @@ def calc_time(start_time, lunch_time):
     start = datetime.strptime(start_time, time_format_1)
 #   end = datetime.strptime(end_time, time_format)
 
-    time_format_2 = "%M"
+    time_format_2 = "%H:%M"
     lunch = datetime.strptime(lunch_time, time_format_2)
-    
+                
     # Time to get out
-    time_2_get_out = start + lunch 
-    return time_2_get_out
+#    time_2_get_out = start + lunch
+#    return time_2_get_out
+
+    timeList = [start, lunch]
+    mysum = datetime.timedelta()
+    for i in timeList:
+        (h, m) = i.split(':')
+        d = datetime.timedelta(hours=int(h), minutes=int(m))
+        mysum += d
+    return print(str(mysum))
 
 # Get input from the user
 start_time = input("Enter the start time (HH:MM): ")
 lunch_time = input("Enter the lunch time (HH:MM): ")
 # end_time = input("Enter the end time (HH:MM): ")
+
 
 # Calculate the time difference
 time_2_get_out = calc_time(start_time, lunch_time)
