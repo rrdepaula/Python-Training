@@ -37,31 +37,19 @@ input_lunch_time_minute = input("Enter the lunch time minutes: ")
 
 # Convert string to float
 
-sh = float(input_start_time_hour)
-sm = float(input_start_time_minute)
-lh = float(input_lunch_time_hour)
-lm = float(input_lunch_time_minute)
-
-
-start_time_hours = sh
-start_time_minutes = sm
-lunch_time_hours = lh
-lunch_time_minutes = lm
+sh = float(input_start_time_hour)       # start_time_hours
+sm = float(input_start_time_minute)     # start_time_minutes
+lh = float(input_lunch_time_hour)       # lunch_time_hours
+lm = float(input_lunch_time_minute)     # lunch_time_minutes
         
 
-sum_time = (timedelta(hours = start_time_hours, 
-                      minutes = start_time_minutes) + 
-            timedelta(hours = lunch_time_hours,
-                      minutes = lunch_time_minutes))
+sum_time = (timedelta(hours = sh, 
+                      minutes = sm) + 
+            timedelta(hours = lh,
+                      minutes = lm) +
+            timedelta(hours = 5,
+                      minutes = 0))
 
-
-
-'''
-sum_time_sec = sum_time.total_seconds()
-
-sum_time_hours = sum_time_sec / 3600
-
-print(sum_time_sec, sum_time_hours)'''
 
 print(f"Time to get out = {sum_time}")
 
