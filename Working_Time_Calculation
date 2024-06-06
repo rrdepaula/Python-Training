@@ -49,17 +49,21 @@ lunch_time_hours = lh
 lunch_time_minutes = lm
         
 
-sum_time = [timedelta(hours = start_time_hours, 
+sum_time = (timedelta(hours = start_time_hours, 
                       minutes = start_time_minutes) + 
             timedelta(hours = lunch_time_hours,
-                      minutes = lunch_time_minutes)]
+                      minutes = lunch_time_minutes))
 
-# time_format_1 = "%H:%M"
-# time2getout = datetime.strptime(sum_time, time_format_1)
 
-print(type(sum_time))
 
-# print(f"Time to get out = {time2getout}")
+'''
+sum_time_sec = sum_time.total_seconds()
+
+sum_time_hours = sum_time_sec / 3600
+
+print(sum_time_sec, sum_time_hours)'''
+
+print(f"Time to get out = {sum_time}")
 
 
 """
