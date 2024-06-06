@@ -3,10 +3,31 @@
 
 from datetime import datetime
 from datetime import timedelta
+from PyQt6.QtWidgets import QMainWindow, QApplication, QPushButton
+import sys
 
 
 #___Functions 
 
+
+class MainWindow(QMainWindow):
+    def __init__(self):
+        super().__init__()
+
+        self.setWindowTitle("Hello World")
+
+        button = QPushButton("My simple app.")
+        button.pressed.connect(self.close)
+
+        self.setCentralWidget(button)
+        self.show()
+
+
+app = QApplication(sys.argv)
+w = MainWindow()
+app.exec()
+
+"""
 def calc_time(start_time, lunch_time):
     time_format_1 = "%H:%M"
     start = datetime.strptime(start_time, time_format_1)
@@ -40,3 +61,4 @@ time_2_get_out = calc_time(start_time, lunch_time)
 # Display the result
 print(f"The time to get out is: {time_2_get_out}")
 
+"""
