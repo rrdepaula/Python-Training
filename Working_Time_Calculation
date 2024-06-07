@@ -4,27 +4,51 @@
 from datetime import datetime
 from datetime import timedelta
 
-from PyQt6.QtWidgets import QMainWindow, QApplication, QPushButton
 import sys
+from PyQt6.QtCore import Qt
+from PyQt6.QtWidgets import (
+    QApplication,
+    QGridLayout,
+    QLineEdit,
+    QMainWindow,
+    QPushButton,
+    QVBoxLayout,
+    QLabel,
+    QWidget,
+)
 
 
 #___Classes 
-'''
-class graphical_user_interface(QMainWindow):
-    def __init__(self):
-        super().__init__()
-
-        self.setWindowTitle("Working Time Calculation")
-
-        button = QPushButton("My simple app.")
-        button.pressed.connect(self.close)
-
-        self.setCentralWidget(button)
-        self.show()
 
 app = QApplication(sys.argv)
-w = graphical_user_interface()
-app.exec()
+
+layout = QVBoxLayout()
+
+window = QWidget()
+window.setWindowTitle("Working Time Calculator")
+window.setGeometry(5000, 5000, 500, 400)
+helloMsg = QLabel("<h1>WIP</h1>", parent=window)
+helloMsg.move(60, 15)
+
+#___
+
+label = QLabel('Enter the start time hour:')
+layout.addWidget(label)
+
+text_box = QLineEdit()
+layout.addWidget(text_box)
+
+window.setLayout(layout)
+
+
+
+
+# 4. Show your application's GUI
+window.show()
+
+# 5. Run your application's event loop
+sys.exit(app.exec())
+
 '''
 
 # Get input from the user
@@ -53,53 +77,4 @@ sum_time = (timedelta(hours = sh,
 
 print(f"Time to get out = {sum_time}")
 
-
-"""
-class calculator():
-    def calc_time():
-        start_time_hours = 1
-        start_time_minutes = 5
-
-        lunch_time_hours = 2
-        lunch_time_minutes = 3
-        
-        sum_time = [timedelta(hours = start_time_hours, 
-                              minutes = start_time_minutes), 
-                    timedelta(hours = lunch_time_hours, 
-                              minutes = lunch_time_minutes)]
-
-        sum(sum_time, timedelta(hours = 0, minutes = 0))
-
-        return sum_time
-"""
-
-
-
 '''
-        time_format_1 = "%H:%M"
-        start = datetime.strptime(start_time, time_format_1)
-
-        time_format_2 = "%H:%M"
-        lunch = datetime.strptime(lunch_time, time_format_2)
-                
-    # Time to get out
-        time_2_get_out = start + lunch
-        return time_2_get_out
-'''
-    
-
-"""
-# Get input from the user
-    start_time = input("Enter the start time (HH:MM): ")
-    lunch_time = input("Enter the lunch time (HH:MM): ")
-# end_time = input("Enter the end time (HH:MM): ")
-
-
-# Calculate the time difference
-    time_2_get_out = calc_time(start_time, lunch_time)
-
-
-# Display the result
-    print(f"The time to get out is: {time_2_get_out}")
-
-"""
