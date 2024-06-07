@@ -26,17 +26,53 @@ layout = QVBoxLayout()
 
 window = QWidget()
 window.setWindowTitle("Working Time Calculator")
-window.setGeometry(5000, 5000, 500, 400)
-helloMsg = QLabel("<h1>WIP</h1>", parent=window)
-helloMsg.move(60, 15)
+window.setGeometry(5000, 5000, 600, 400)
+# helloMsg = QLabel("<h1>WIP</h1>", parent=window)
+# helloMsg.move(60, 15)
 
 #___
 
-label = QLabel('Enter the start time hour:')
-layout.addWidget(label)
+label_1 = QLabel('Enter the start time hour:')
+layout.addWidget(label_1)
 
-text_box = QLineEdit()
-layout.addWidget(text_box)
+text_box_1 = QLineEdit()
+layout.addWidget(text_box_1)
+
+#
+
+label_2 = QLabel('Enter the start time minutes:')
+layout.addWidget(label_2)
+
+text_box_2 = QLineEdit()
+layout.addWidget(text_box_2)
+
+#
+
+label_3 = QLabel('Enter the lunch time hours:')
+layout.addWidget(label_3)
+
+text_box_3 = QLineEdit()
+layout.addWidget(text_box_3)
+
+#
+
+label_4 = QLabel('Enter the lunch time minutes:')
+layout.addWidget(label_4)
+
+text_box_4 = QLineEdit()
+layout.addWidget(text_box_4)
+
+#___ Button
+
+def button_click():
+    print(f"Time to get out = ")
+
+
+button = QPushButton('Calculate')
+button.clicked.connect(button_click)
+layout.addWidget(button)
+
+
 
 window.setLayout(layout)
 
@@ -76,5 +112,35 @@ sum_time = (timedelta(hours = sh,
 
 
 print(f"Time to get out = {sum_time}")
+
+'''
+
+
+
+#___ Documentation
+'''
+Importing Modules: Import the necessary modules from PyQt5.
+
+QApplication: The main application class.
+QWidget: The base class for all UI objects.
+QVBoxLayout: A layout manager that arranges widgets vertically.
+QLineEdit: The widget for the text input field.
+QLabel: A widget for displaying text.
+Create the Main Application:
+
+QApplication: Initializes the application.
+QWidget: Creates the main window.
+Create and Set Layout:
+
+QVBoxLayout: Used to arrange widgets vertically.
+QLabel: Adds a label to the layout.
+QLineEdit: Adds a text box to the layout.
+Set Layout and Show Window:
+
+setLayout: Sets the layout for the main window.
+show: Displays the main window.
+Execute the Application:
+
+sys.exit(app.exec_()): Runs the application event loop.
 
 '''
