@@ -15,6 +15,7 @@ from PyQt6.QtWidgets import (
     QVBoxLayout,
     QLabel,
     QWidget,
+    QMessageBox
 )
 
 
@@ -65,7 +66,34 @@ layout.addWidget(text_box_4)
 #___ Button
 
 def button_click():
-    print(f"Time to get out = ")
+    try:
+        # Retrieve the text from the text box
+        text_1 = text_box_1.text()
+        text_2 = text_box_2.text()
+        text_3 = text_box_3.text()
+        text_4 = text_box_4.text()
+
+        # Convert the text to an integer
+        sh = float(text_1)
+        sm = float(text_2)
+        lh = float(text_3)
+        lm = float(text_4)
+
+
+        # Perform a calculation
+        sum_time = (timedelta(hours = sh, 
+                              minutes = sm) + 
+                    timedelta(hours = lh,
+                              minutes = lm) +
+                    timedelta(hours = 5,
+                              minutes = 0))
+    
+        # Display the result in a message box
+        QMessageBox.information(window, 'Result:', f'The time to get out is: {sum_time}')
+
+    except ValueError:
+        # Handle the case where the text is not a valid integer
+        QMessageBox.warning(window, 'Input Error', 'Please enter a valid integer.')
 
 
 button = QPushButton('Calculate')
