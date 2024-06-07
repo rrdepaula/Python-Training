@@ -5,6 +5,7 @@ from datetime import datetime
 from datetime import timedelta
 
 import sys
+from PyQt6.QtGui import QPixmap
 from PyQt6.QtCore import Qt
 from PyQt6.QtWidgets import (
     QApplication,
@@ -33,6 +34,14 @@ window.setGeometry(5000, 5000, 600, 400)
 
 #___
 
+ # Create a QLabel instance for the image
+image_1 = QLabel()
+pixmap = QPixmap('/home/rrp/Documents/GitHub/Python-Training/Working_Time_Calculation_folder/Logo_Lab7.png')  # Replace with the path to your image
+resized_pixmap = pixmap.scaled(100, 70)
+image_1.setPixmap(resized_pixmap)
+layout.addWidget(image_1)
+
+#___
 label_1 = QLabel('Enter the start time hour:')
 layout.addWidget(label_1)
 
